@@ -162,6 +162,10 @@ Save the returned `id` as `STRIPE_PORTAL_CONFIGURATION_ID`.
 5. Create a billing portal configuration (above), set `STRIPE_PORTAL_CONFIGURATION_ID`.
 6. Run Checkout with the test card and confirm `subscriptions` updated.
 
+## Keeping the database awake
+
+A free Supabase project is paused after a week without database requests, so a daily Vercel cron (`vercel.json`) calls `/api/cron/keepalive`, which reads a few tables. It needs `CRON_SECRET` in the Vercel project.
+
 ## Key technical decisions
 
 **RLS deny-by-default, not app-level `organization_id` filtering.** Every user-data table has RLS forced with separate select/insert/update/delete policies; one forgotten `.eq()` in application code can't leak data across organizations. Some logic that's normally application code (last-owner protection, cross-tenant integrity) lives in DB triggers instead — e.g. `trg_prevent_last_owner_change` uses an advisory lock to close a real race two concurrent removals could otherwise both win.

@@ -25,6 +25,8 @@ import type { Database } from "./database.types";
 //     policies, and acceptInvite's own doc comment for why every check it
 //     makes is therefore load-bearing application logic instead of a
 //     second line of defense behind RLS.
+//   - The daily keep-alive cron (app/api/cron/keepalive/route.ts): no user
+//     session, reads one row per table and returns none of it.
 //   - The members roster (app/dashboard/members/page.tsx): needs each
 //     member's email for display, which lives in the Supabase-managed
 //     `auth` schema (not `public`), unreachable from the anon-key session
