@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@/components/analytics";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             Made by Shlykoff Coding
           </a>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
