@@ -29,15 +29,11 @@ jobs:
       # policies, and pgTAP tests are exercised against a real Postgres, not
       # mocked. No Supabase account/token needed: this is entirely local to
       # the runner and torn down when the job ends.
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
-
       - name: Start local Supabase and apply migrations + seed
-        run: supabase start
+        run: npx supabase start
 
       - name: Run pgTAP tests (RLS isolation, idempotency, notes)
-        run: supabase test db
+        run: npx supabase test db
 
       # supabase status's default env-var names (ANON_KEY, API_URL,
       # SERVICE_ROLE_KEY) don't match what this app's code actually reads
@@ -56,7 +52,7 @@ jobs:
       # strips those quotes before appending.
       - name: Export local Supabase env vars
         run: |
-          supabase status -o env \
+          npx supabase status -o env \
             --override-name api.url=NEXT_PUBLIC_SUPABASE_URL \
             --override-name auth.anon_key=NEXT_PUBLIC_SUPABASE_ANON_KEY \
             --override-name auth.service_role_key=SUPABASE_SERVICE_ROLE_KEY \

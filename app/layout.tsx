@@ -62,6 +62,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           activeOrganizationId={activeOrganizationId}
         />
         {children}
+        <footer className="border-t px-6 py-6 text-center text-sm text-muted-foreground">
+          <a href="https://shlykoff.com" className="hover:text-foreground">
+            Made by Shlykoff Coding
+          </a>
+        </footer>
       </body>
     </html>
   );
