@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { createCheckoutSession } from "@/app/actions/billing";
 import { PLANS, resolvePlanPriceId } from "@/lib/plans";
@@ -10,6 +11,11 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Pricing — SaaS Starter demo",
+  alternates: { canonical: "/pricing" },
+};
 
 export default async function PricingPage({
   searchParams,

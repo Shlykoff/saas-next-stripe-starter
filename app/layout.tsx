@@ -16,8 +16,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SaaS Starter",
-  description: "SaaS starter with Supabase Auth, Postgres RLS, and Stripe billing.",
+  metadataBase: new URL("https://saas.shlykoff.com"),
+  title: "SaaS Starter — Next.js, Supabase and Stripe demo",
+  description:
+    "Demo of a subscription SaaS: sign-up, organizations with roles, Stripe billing and a paid feature, built on Next.js and Supabase.",
+  openGraph: { type: "website", siteName: "SaaS Starter", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

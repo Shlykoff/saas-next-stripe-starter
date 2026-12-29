@@ -1,0 +1,14 @@
+# SaaS Starter (demo)
+
+> Demo of a subscription SaaS built on Next.js, Supabase and Stripe. Payments run in Stripe test mode.
+
+- Email and Google sign-in, organizations, team invites and roles.
+- Stripe Checkout and Customer Portal with webhooks.
+- A paid feature (shared notes with attachments) protected by Postgres row level security.
+
+## Links
+- [Live demo](https://saas.shlykoff.com/)
+- [Pricing](https://saas.shlykoff.com/pricing)
+- [Source code](https://github.com/Shlykoff/saas-next-stripe-starter)
+
+Made by Shlykoff Coding: https://shlykoff.com
