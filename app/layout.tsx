@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import { Analytics } from "@/components/analytics";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -71,6 +72,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <a href="https://shlykoff.com" className="hover:text-foreground">
             Made by Shlykoff Coding
           </a>
+          {" · "}
+          <Link href="/privacy" className="hover:text-foreground">
+            Privacy policy
+          </Link>
         </footer>
         <Analytics />
       </body>
